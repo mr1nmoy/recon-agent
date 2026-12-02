@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing – AI Reconciliation Agent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <header class="topnav">
+    <img class="logo" src="assets/logo.svg" alt="Uber for Business">
+    <div class="middle">
+      <label class="search">
+        <span class="lead"><img src="assets/search.svg" width="16" height="16" alt=""></span>
+        <input type="search" placeholder="Search...">
+      </label>
+    </div>
+    <div class="trailing">
+      <button class="pill-btn label-sm"><img src="assets/help.svg" width="16" height="16" alt="">Help</button>
+      <button class="icon-btn" aria-label="Notifications"><img src="assets/bell.svg" width="16" height="16" alt=""></button>
+      <button class="user-avatar" aria-label="Account">
+        <span class="avatar">AT</span>
+        <img src="assets/chevron-down.svg" width="16" height="16" alt="">
+      </button>
+    </div>
+  </header>
+
+  <!-- Side navigation -->
+  <nav class="sidenav label-md">
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-home.svg" alt=""></span>Home</a>
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-globe.svg" alt=""></span>All programs</a>
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-car.svg" alt=""></span>Travel program</a>
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-bag.svg" alt=""></span>Meal program</a>
+    <div class="nav-gap"></div>
+    <a class="nav-item muted" href="#"><span class="art"><img src="assets/nav-people.svg" alt=""></span>People</a>
+    <a class="nav-item muted" href="#"><span class="art"><img src="assets/nav-groups.svg" alt=""></span>Groups</a>
+    <a class="nav-item muted" href="#"><span class="art"><img src="assets/nav-roles.svg" alt=""></span>Roles</a>
+    <div class="nav-gap"></div>
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-calendar.svg" alt=""></span>Activity</a>
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-reports.svg" alt=""></span>Reports</a>
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-insights.svg" alt=""></span>Insights</a>
+    <a class="nav-item active" href="#" aria-current="page"><span class="art" style="padding-left:32px;margin-left:4px"><img src="assets/nav-billing.svg" alt=""></span>Billing<img class="hint" src="assets/hint-badge.svg" alt=""></a>
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-security.svg" alt=""></span>Security</a>
+    <a class="nav-item" href="#"><span class="art"><img src="assets/nav-sustain.svg" alt=""></span>Sustainability</a>
+    <div class="nav-gap"></div>
+  </nav>
+
+  <!-- Billing page -->
+  <main class="content">
+    <div class="content-inner">
+      <div class="page-header"><h1 class="heading-lg">Billing</h1></div>
+
+      <section style="margin-top:48px">
+        <h2 class="section-title label-lg">Billing type</h2>
+        <p class="para-sm secondary" style="margin-top:16px">Monthly billing</p>
+      </section>
+
+      <section style="margin-top:80px">
+        <h2 class="section-title label-lg">Payment method(s)</h2>
+        <div class="list-item" style="margin-top:16px">
+          <div class="row">
+            <div class="artwork"><img src="assets/mastercard.svg" alt="Mastercard"></div>
+            <div class="text">
+              <p class="label-md">Credit card  ****7493</p>
+              <p class="para-sm secondary">May 2026</p>
+            </div>
+            <div class="controls">
+              <span class="tag-preferred label-md">Preferred</span>
+              <button class="icon-btn tertiary" aria-label="Edit payment method"><img src="assets/pencil.svg" width="16" height="16" alt=""></button>
+            </div>
+          </div>
+          <div class="divider"></div>
+        </div>
+        <div style="margin-top:24px;padding:6px 0">
+          <button class="pill-btn tertiary label-sm"><img src="assets/plus-small.svg" width="16" height="16" alt="">Add payment method</button>
+        </div>
+      </section>
+
+      <section style="margin-top:80px">
+        <div class="section-head">
+          <div class="text">
+            <h2 class="section-title label-lg">Statements and invoice</h2>
+            <div class="sub"><span class="para-sm secondary">Monthly statements received by 1 users</span><img src="assets/pencil-small.svg" alt=""></div>
+          </div>
+          <button class="reconcile-btn label-md" id="reconcileBtn">
+            <span class="inner"><img src="assets/ai-assistant.svg" alt="">Reconcile your payments</span>
+          </button>
+        </div>
+        <div class="table" style="margin-top:16px">
+          <div class="table-grid" id="statementsTable">
+            <div class="tr label-md">
+              <div class="th first">Date</div>
+              <div class="th flex1">Amount</div>
+              <div class="th flex1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:64px">
+        <h2 class="section-title label-lg">Past payments</h2>
+        <div class="table" style="margin-top:16px">
+          <div class="table-grid" id="pastTable">
+            <div class="tr label-md">
+              <div class="th first">Date</div>
+              <div class="th flex1">Method</div>
+              <div class="th flex1">Amount</div>
+              <div class="th w100">Status</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <button class="ask-tab label-md" id="askTab"><img src="assets/chevron-left.svg" alt="">Ask Assistant</button>
+
+  <!-- Assistant -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="panel" id="panel" aria-label="Assistant" aria-hidden="true">
+    <div class="chat-header">
+      <div class="bar">
+        <div class="lead">
+          <button class="icon-btn" aria-label="Chat history"><img src="assets/three-lines.svg" width="16" height="16" alt=""></button>
+          <div class="titles">
+            <p class="label-md">Assistant</p>
+            <p class="para-xs secondary">Powered by AI</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="end-chat label-xs" id="endChat">End chat</button>
+          <button class="close-x" id="closePanel" aria-label="Close"><img src="assets/x.svg" width="12" height="12" alt=""></button>
+        </div>
+      </div>
+      <div class="divider"></div>
+    </div>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <div class="composer">
+      <form id="composer">
+        <button type="button" class="plus" id="attachBtn" aria-label="Attach statement"><img src="assets/plus.svg" width="16" height="16" alt=""></button>
+        <input id="composerInput" type="text" placeholder="Type your message" autocomplete="off">
+        <button type="submit" class="send" id="sendBtn" aria-label="Send"><img src="assets/arrow-up.svg" width="16" height="16" alt=""></button>
+      </form>
+    </div>
+    <input type="file" id="fileInput" hidden>
+  </aside>
+
+  <!-- Modal experience -->
+  <div class="m-backdrop" id="mBackdrop" hidden>
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+      <button class="d-close" id="dClose" aria-label="Close"><img src="assets/x-20.svg" width="20" height="20" alt=""></button>
+      <div id="dBody"></div>
+    </div>
+  </div>
+  <input type="file" id="mFileInput" accept="application/pdf,.pdf,*/*" hidden>
+
+  <!-- Prototype controller (not part of the product design) -->
+  <div class="proto" id="proto">
+    <div class="proto-box" id="protoBox" hidden>
+      <h4>Upload outcome</h4>
+      <label><input type="radio" name="outcome" value="auto" checked> Auto-detect from file</label>
+      <label><input type="radio" name="outcome" value="success"> Success</label>
+      <label><input type="radio" name="outcome" value="type"> Error: wrong file type</label>
+      <label><input type="radio" name="outcome" value="size"> Error: file too large</label>
+      <label><input type="radio" name="outcome" value="password"> Error: password protected</label>
+      <label><input type="radio" name="outcome" value="format"> Error: column format</label>
+      <div class="modal-only">
+        <h4>Analyzing loader</h4>
+        <label><input type="radio" name="loader" value="indeterminate" checked> Indeterminate</label>
+        <label><input type="radio" name="loader" value="determinate"> Determinate</label>
+      </div>
+      <div class="row">
+        <button type="button" id="protoSample">Use sample file</button>
+        <button type="button" id="protoReset">Restart flow</button>
+      </div>
+    </div>
+    <div class="proto-bar">
+      <div class="seg" role="radiogroup" aria-label="Experience">
+        <button type="button" role="radio" data-exp="chat" aria-checked="true">Chat</button>
+        <button type="button" role="radio" data-exp="modal" aria-checked="false">Modal</button>
+      </div>
+      <button type="button" class="proto-more" id="protoMore" aria-expanded="false" aria-label="Prototype options">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="4.5" r="1.6" fill="#111" stroke="currentColor" stroke-width="1.4"/><circle cx="11" cy="8" r="1.6" fill="#111" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="11.5" r="1.6" fill="#111" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="modal.js"></script>
+</body>
+</html>
